@@ -1,0 +1,15 @@
+<svg width="300" height="300" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="150" cy="100" r="80"
+          fill="none"
+          stroke="lightblue"
+          stroke-width="1"
+          stroke-dasharray="3"
+          stroke-dashoffset="502">
+    <animate attributeName="stroke-dashoffset"
+             begin="0s"
+             dur="60s"
+             from="502" to="10"
+             repeatCount="indefinite"
+             fill="freeze" />
+  </circle>
+</svg>

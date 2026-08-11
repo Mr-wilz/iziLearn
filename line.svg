@@ -1,0 +1,40 @@
+<!-- Save as pulse-lines.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 230" width="100%" height="230" preserveAspectRatio="none">
+  <style>
+    .line {
+      fill: none;
+      stroke-width: 3.5;
+      stroke-linecap: round;
+      stroke-dasharray: 250 950; /* visible length, hidden length */
+      animation: move 5s linear infinite;
+      filter: url(#glow);
+    }
+
+    /* Each line = different neon color */
+    .line1 { stroke: #ff006e; animation-delay: 0s; }
+    .line2 { stroke: #3a86ff; animation-delay: 0.7s; }
+    .line3 { stroke: #fb5607; animation-delay: 1.4s; }
+    .line4 { stroke: #00f5d4; animation-delay: 2.1s; }
+
+    @keyframes move {
+      to { stroke-dashoffset: -1200; }
+    }
+  </style>
+
+  <!-- Glow effect -->
+  <defs>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Four glowing pulse lines -->
+  <line class="line line1" x1="0" y1="50"  x2="1200" y2="50" />
+  <line class="line line2" x1="0" y1="100" x2="1200" y2="100" />
+  <line class="line line3" x1="0" y1="150" x2="1200" y2="150" />
+  <line class="line line4" x1="0" y1="200" x2="1200" y2="200" />
+</svg>

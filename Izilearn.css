@@ -1,0 +1,767 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  scroll-behavior: smooth;
+
+  background: linear-gradient(to right, #165177f4, #011a0af4);
+  color: white;
+  overflow-x: hidden;
+  width: 100%;
+  height: 100vh;
+}
+
+.navbar {
+  width: 100%;
+  height: fit-content;
+  background: rgba(0, 17, 14, 0.328);
+  position: fixed;
+  /* background-color: transparent; */
+  backdrop-filter: blur(100px);
+  display: flex;
+  align-items: center;
+  z-index: 1000;
+  transition: background-color 0.3s ease, backdrop-filter 0.3s ease;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  margin: 1%;
+  width: 100%;
+  min-width: fit-content;
+  justify-content: space-around;
+}
+
+.navs {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.logo {
+  color: #a1f504;
+  font-family: "Poiret One", sans-serif;
+}
+
+ul {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+ul li a {
+  font-size: 16px;
+  font-family: "Poiret One", sans-serif;
+  font-weight: 700;
+  color: white;
+  text-decoration: none;
+  color: #a1f504;
+}
+
+ul li a:hover {
+  color: #53ac05;
+  transition: 0.3s;
+  border-radius: 5px;
+}
+
+.hero {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-image: url("./images/weblines.webp");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-content {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 60%;
+  font-weight: 400;
+  font-style: normal;
+  flex-direction: column;
+  line-height: 1.5;
+  gap: 2rem;
+ 
+}
+
+.hero-text h1 {
+  font-size: 4rem;
+  margin-bottom: 0.5rem;
+  font-family: "Poiret One", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.hero-text p {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  font-family: "Libertinus Sans", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.btn {
+  background: #86cc03;
+  color: black;
+  padding: 10px;
+  border-radius: 8px;
+  font-weight: bold;
+  border: none;
+  margin-top: 10px;
+}
+
+.btn:hover {
+  background: #53ac05;
+  transition: 0.3s;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+
+.explore-btn {
+  text-decoration: none;
+  justify-content: center;
+  margin: 0, auto;
+  align-items: center;
+  display: flex;
+  font-weight: bold;
+  background-color: #a1f504;
+  padding: 1rem;
+  border-radius: 50%;
+  width: 6rem;
+  height: 6rem;
+  border: none;
+}
+
+.explore-btn a {
+  text-decoration: none;
+  color: white;
+  letter-spacing: 2px;
+  font-weight: bold;
+  font-family: "Libertinus Sans", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 1.2rem;
+  text-shadow: #1b0202;
+}
+
+.line {
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  float: right;
+  width: 20%;
+  left: 0;
+  height: fit-content;
+  z-index: 1;
+  padding: 10px;
+}
+
+#features {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  align-items: center;
+  justify-content: center;
+  height: fit-content;
+  padding: 5%;
+}
+
+.feat-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.features-content {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2%;
+  height: auto;
+}
+
+.feature-list {
+  display: contents;
+}
+
+.feature-item {
+  background: rgba(249, 247, 247, 0.246);
+  text-align: center;
+  justify-content: center;
+  justify-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-left: 10px;
+  padding-right: 10px;
+  border-radius: 15px;
+  min-height: 250px;
+}
+
+.feature-item h3 {
+  color: #a1f504;
+  font-family: "Libertinus Sans", sans-serif;
+  font-weight: 700;
+}
+
+.feature-item p {
+  font-family: "Poiret One", sans-serif;
+  font-weight: 600;
+}
+
+.features-bg {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.features-bg h2 {
+  color: #a1f504;
+  font-size: 2rem;
+  text-transform: uppercase;
+  font-family: "Libertinus Sans", sans-serif;
+  font-weight: 700;
+}
+
+.features-bg p {
+  text-align: center;
+  font-family: "Poiret One", sans-serif;
+}
+
+.feature-item.hidden {
+  display: none;
+  /* This class will be used by JavaScript to hide items */
+}
+
+.pagination-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 50%;
+  margin-top: 20px;
+}
+
+@media (min-width: 768px) {
+  .features-content {
+    grid-template-columns: repeat(3, 1fr);
+    /* 3x3 layout on larger screens */
+  }
+}
+
+/* Section styling */
+#services {
+  border-top: 2px solid grey;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  font-family: "Libertinus Sans", sans-serif;
+  /* padding: 7%; */
+}
+
+.services-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+}
+
+.services h2 {
+  text-align: center;
+  font-size: 3rem;
+
+  font-family: "Poiret One", sans-serif;
+  font-weight: 900px;
+  margin-bottom: 10px;
+  color: #86cc03;
+}
+
+.services .intro {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 50px;
+  font-size: 1.1rem;
+}
+
+/* Timeline container */
+.service-grid {
+  position: relative;
+  margin-right: 5%;
+  padding: 20px;
+  max-width: 100%;
+}
+
+/* Central vertical line */
+.service-grid::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 4px;
+  height: 100%;
+  background: #ccc;
+  transform: translateX(-50%);
+}
+
+/* Timeline items */
+.service-card {
+  position: relative;
+  width: 45%;
+  padding: 20px;
+  margin-bottom: 40px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.service-card .icon {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.service-card h3 {
+  margin-bottom: 8px;
+  font-size: 1.3rem;
+  color: #5c8b06;
+}
+
+.service-card p {
+  color: #555;
+}
+
+/* Position alternating sides */
+.service-card:nth-child(odd) {
+  left: 0;
+}
+
+.service-card:nth-child(even) {
+  left: 55%;
+}
+
+/* Timeline dots */
+.service-card::before {
+  content: "";
+  position: absolute;
+  top: 20px;
+  width: 16px;
+  height: 16px;
+  background: #4a90e2;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #e4eaf1;
+}
+
+.service-card:nth-child(odd)::before {
+  right: -38px;
+}
+
+.service-card:nth-child(even)::before {
+  left: -38px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 700px) {
+  .service-grid::before {
+    left: 8px;
+  }
+
+  .service-card {
+    width: 100%;
+    left: 0 !important;
+    margin-left: 30px;
+  }
+
+  .service-card::before {
+    left: -30px;
+    right: auto;
+  }
+}
+
+#courses {
+  display: none;
+  padding-top: 3rem;
+  /* py-12 equivalent */
+  padding-bottom: 3rem;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Container for all content */
+.courses-container {
+  max-width: 64rem;
+  /* max-w-4xl equivalent */
+  margin-left: auto;
+  /* background-color: red; */
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  width: 100%;
+  /* Ensure container fills parent */
+}
+
+/* Styling for the centered text */
+.courses-center-content {
+  text-align: center;
+  margin-bottom: 2.5rem;
+  /* mb-10 equivalent */
+}
+
+.courses-center-content h2 {
+  font-size: 2.25rem;
+  /* text-4xl equivalent */
+  font-weight: 700;
+  /* font-bold equivalent */
+  color: #1f2937;
+  /* text-gray-800 equivalent */
+}
+
+.courses-center-content p {
+  font-size: 1.125rem;
+  /* text-lg equivalent */
+  color: #4b5563;
+  /* text-gray-600 equivalent */
+  margin-top: 0.5rem;
+  /* mt-2 equivalent */
+}
+
+/* The main container for the slider. Note: This will be the direct parent of your cards. */
+.stack-slider-container {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* Container for the course card stack */
+.card-stack {
+  position: relative;
+  width: 100%;
+  min-height: 200px;
+  /* Adjust height as needed for content */
+  margin-bottom: 20px;
+}
+
+/* Styling for each individual course card */
+.course-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    opacity 0.5s ease-in-out;
+  opacity: 0;
+  transform: scale(0.9);
+  z-index: 1;
+  text-align: center;
+}
+
+.course-card.active {
+  opacity: 1;
+  transform: scale(1);
+  z-index: 10;
+}
+
+.course-card.prev,
+.course-card.next {
+  opacity: 0.5;
+  transform: scale(0.95);
+  z-index: 5;
+}
+
+.course-card h3 {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #1f2937;
+  margin-bottom: 10px;
+}
+
+.course-card p {
+  font-size: 1rem;
+  color: #4b5563;
+}
+
+/* The active course card */
+.course-card.active {
+  opacity: 1;
+  transform: scale(1);
+  z-index: 10;
+}
+
+/* Stacking effect for cards before the active one */
+.course-card.prev {
+  opacity: 0.5;
+  transform: translateX(-15%) scale(0.85);
+  z-index: 2;
+}
+
+/* Stacking effect for cards after the active one */
+.course-card.next {
+  opacity: 0.5;
+  transform: translateX(15%) scale(0.85);
+  z-index: 2;
+}
+
+/* Navigation buttons */
+.slider-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.slider-controls button {
+  padding: 12px 25px;
+  font-size: 1em;
+  font-weight: bold;
+  color: #ffffff;
+  background-color: #3498db;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.slider-controls button:hover {
+  background-color: #2980b9;
+}
+
+.slider-controls button:disabled {
+  background-color: #bdc3c7;
+  cursor: not-allowed;
+}
+
+footer {
+  /* color: #eee; */
+  padding: 40px 20px;
+  font-family: "Arial", sans-serif;
+  border-top: gray 2px solid;
+  background: linear-gradient(to right, #02253bf4, #011a0af4);
+}
+
+footer h2 {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+  color: #a1f504;
+}
+
+footer p {
+  color: #555;
+  line-height: 1.6;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.about-item {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 15px;
+  border-radius: 8px;
+  transition: transform 0.3s ease;
+}
+
+.about-item h4 {
+  color: #a1f504;
+}
+
+.about-item:hover {
+  transform: translateY(-5px);
+}
+
+.about-icon {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 15px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 15px;
+  list-style: none;
+}
+
+.footer-links a {
+  text-decoration: none;
+  color: #a1f504;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: #fff;
+}
+
+#newsletter {
+  margin-top: 40px;
+  /* text-align: center; */
+}
+
+.newsletter-form {
+  display: flex;
+  /* justify-content: center; */
+  margin-top: 10px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.newsletter-form input {
+  padding: 10px 15px;
+  border: none;
+  outline: none;
+  flex: 1 1 250px;
+  max-width: 300px;
+}
+
+.newsletter-form button {
+  background: #a1f504;
+  color: #111;
+  border: none;
+  border-radius: 5%;
+
+  padding: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.newsletter-form button:hover {
+  background: #89d103;
+  font-weight: bold;
+}
+
+/* Contact Section */
+#contact {
+  text-align: center;
+  font-family: "Arial", sans-serif;
+}
+
+#contact h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.contact-text {
+  color: #555;
+  max-width: 600px;
+  margin: 0 auto 40px auto;
+  line-height: 1.6;
+}
+
+/* Layout */
+.contact-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  justify-content: center;
+}
+
+/* Form */
+.contact-form {
+  flex: 1 1 350px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 12px 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+  font-size: 1rem;
+  width: 100%;
+  transition: border 0.3s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #a1f504;
+}
+
+.contact-form button {
+  background: #a1f504;
+  color: #111;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.contact-form button:hover {
+  background: #89d103;
+}
+
+/* Contact Info */
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  text-align: left;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  background: rgb(242, 229, 210);
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.contact-item p {
+  color: rgb(37, 37, 37);
+}
+
+.contact-icon {
+  font-size: 1.5rem;
+}
+
+.contact-info a {
+  color: #a1f504;
+  text-decoration: none;
+}
+
+.contact-info a:hover {
+  text-decoration: underline;
+}

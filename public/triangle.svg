@@ -1,0 +1,16 @@
+<svg width="300" height="300" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+  <path d="M150,60 L240,240 L60,240 Z"
+        fill="none"
+        stroke="white"
+        stroke-width="4"
+        stroke-dasharray="520"
+        stroke-dashoffset="520">
+    <animate attributeName="stroke-dashoffset"
+             begin="0s"
+             dur="2s"
+             from="520" to="0"
+             repeatCount="indefinite"
+             fill="freeze" />
+  </path>
+</svg>
+
